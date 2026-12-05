@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0d1f" />
+    <meta name="description" content="Tilt Marble: roll a marble over floating isometric courses by tilting your phone." />
+    <title>Tilt Marble</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script type="module" crossorigin src="/tilt-marble-play/assets/main-feY8LWo0.js"></script>
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-CMKv2hkJ.js">
+    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-Dm3DG5ml.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="Tilt Marble game view"></canvas>
+    <div id="joystick" aria-hidden="true"><div class="knob"></div></div>
+
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <span id="hud-course" class="pill"></span>
+        <span id="hud-lives" class="pill" aria-label="Gems"></span>
+      </div>
+      <div class="hud-mid">
+        <span id="hud-time" class="time">0.0</span>
+        <span id="hud-best" class="sub"></span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-ghost" class="icon-btn hidden" aria-label="Race the ghost of your best run" aria-pressed="false" title="Race your best run (G)">👻</button>
+        <button id="btn-pause" class="icon-btn" aria-label="Pause" title="Pause (P / Esc)">❚❚</button>
+      </div>
+    </header>
+
+    <div id="countdown" class="hidden" aria-live="assertive"></div>
+    <div id="intro" class="hidden" aria-live="polite">
+      <p id="intro-world" class="intro-world"></p>
+      <h2 id="intro-name"></h2>
+      <p id="intro-blurb"></p>
+      <p id="intro-marks" class="intro-marks"></p>
+      <p id="intro-goal" class="intro-goal"></p>
+      <p class="intro-skip">Tap or press any key to skip</p>
+    </div>
+    <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+    <div id="tilt-meter" class="hidden" aria-hidden="true"><div class="dot"></div></div>
+    <div id="rotate-hint" class="hidden">Turn your phone sideways for a wider view</div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-tilt" x1="0" x2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="0.5" stop-color="#c48bff"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+        <radialGradient id="lg-marble" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8d98b3"/></radialGradient>
+      </defs>
+    </svg>
+    <div id="title-backdrop" class="hidden" aria-hidden="true">
+      <!-- Two copies hand the loop to each other (the second pre-rolled at frame 0), so no seek and no pause at the join. -->
+      <video id="title-video" muted playsinline preload="none" poster="./title/loop.webp"></video>
+      <video id="title-video-b" class="back" muted playsinline preload="none"></video>
+    </div>
+
+    <section id="screen-loading" class="screen">
+      <div class="card center">
+        <h1 class="logo"><svg class="logo-mark" viewBox="60 20 600 215" overflow="visible" role="img" aria-label="Tilt Marble">
+          <g transform="rotate(-7 350 120)">
+            <text x="330" y="112" text-anchor="middle" font-size="110" font-weight="900" fill="url(#lg-tilt)" stroke="#0b1226" stroke-width="6" paint-order="stroke" letter-spacing="2">TILT</text>
+            <text x="330" y="188" text-anchor="middle" font-size="58" font-weight="900" fill="#fff" letter-spacing="18">MARBLE</text>
+            <line x1="140" y1="130" x2="560" y2="130" stroke="#fff" stroke-width="3" opacity="0.5"/>
+            <circle cx="540" cy="104" r="26" fill="url(#lg-marble)"/>
+            <path d="M518 88 Q 540 134 562 88" stroke="#d8232a" stroke-width="9" fill="none"/>
+          </g>
+        </svg></h1>
+        <p id="loading-text">Loading physics…</p>
+      </div>
+    </section>
+
+    <section id="screen-title" class="screen title hidden">
+      <h1 class="logo title-logo"><svg class="logo-mark" viewBox="60 20 600 215" overflow="visible" role="img" aria-label="Tilt Marble">
+          <g transform="rotate(-7 350 120)">
+            <text x="330" y="112" text-anchor="middle" font-size="110" font-weight="900" fill="url(#lg-tilt)" stroke="#0b1226" stroke-width="6" paint-order="stroke" letter-spacing="2">TILT</text>
+            <text x="330" y="188" text-anchor="middle" font-size="58" font-weight="900" fill="#fff" letter-spacing="18">MARBLE</text>
+            <line x1="140" y1="130" x2="560" y2="130" stroke="#fff" stroke-width="3" opacity="0.5"/>
+            <circle cx="540" cy="104" r="26" fill="url(#lg-marble)"/>
+            <path d="M518 88 Q 540 134 562 88" stroke="#d8232a" stroke-width="9" fill="none"/>
+          </g>
+        </svg></h1>
+      <div class="title-top">
+        <button id="btn-settings" class="icon-btn map-icon" aria-label="Settings" title="Settings">⚙</button>
+        <button id="btn-help" class="icon-btn map-icon" aria-label="How to play" title="How to play">?</button>
+      </div>
+      <div class="title-card">
+        <p class="tagline">Eight floating worlds. One marble. Lean to roll.</p>
+        <div class="stack" id="title-play">
+          <button id="btn-play" class="btn primary">Play</button>
+          <button id="btn-change-controls" class="link-btn">Change controls</button>
+        </div>
+        <div class="stack" id="title-pick">
+          <button id="btn-tilt" class="btn primary touch-only">Enable Tilt &amp; Play</button>
+          <button id="btn-touch" class="btn touch-only">Play with Touch Joystick</button>
+          <button id="btn-keys" class="btn primary desk-only">Play (Keyboard)</button>
+          <button id="btn-keys-touch" class="btn desk-only">Play with Mouse / Touch Drag</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-permission" class="screen hidden">
+      <div class="card center">
+        <h2 id="perm-title">Motion sensor</h2>
+        <p id="perm-text">Waiting for the motion sensor…</p>
+        <div id="perm-actions" class="stack hidden">
+          <button id="btn-perm-retry" class="btn primary">Retry tilt</button>
+          <button id="btn-perm-touch" class="btn">Use touch joystick</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-map" class="screen map hidden">
+      <div class="map-top">
+        <button id="btn-map-back" class="icon-btn map-icon" aria-label="Back to the title">‹</button>
+        <div class="map-title">
+          <p id="map-sky" class="wh-kicker"></p>
+          <h2>Choose a world</h2>
+          <p id="map-stars" class="star-total"></p>
+          <p id="map-rank" class="map-rank"></p>
+        </div>
+        <div class="map-icons">
+          <button id="btn-map-stats" class="icon-btn map-icon" aria-label="Stats and trophies">🏆</button>
+          <button id="btn-map-settings" class="icon-btn map-icon" aria-label="Settings">⚙</button>
+        </div>
+      </div>
+      <div id="map-reveal" class="map-reveal" aria-live="polite"><span class="map-reveal-kicker">New world</span><span id="map-reveal-name" class="map-reveal-name"></span></div>
+      <div class="map-card card">
+        <button id="btn-map-prev" class="icon-btn" aria-label="Previous world">◀</button>
+        <div class="map-info">
+          <p id="map-kicker" class="wh-kicker"></p>
+          <h2 id="map-name" class="wh-name"></h2>
+          <p id="map-meta" class="note"></p>
+        </div>
+        <button id="btn-map-next" class="icon-btn" aria-label="Next world">▶</button>
+        <button id="btn-map-play" class="btn primary map-play">Enter world</button>
+        <button id="btn-map-next-course" class="btn map-next target hidden"></button>
+      </div>
+    </section>
+
+    <section id="screen-courses" class="screen courses hidden">
+      <div class="map-top">
+        <button id="btn-courses-back" class="icon-btn map-icon" aria-label="Back to the worlds">‹</button>
+        <div class="map-title"></div>
+        <div class="map-icons">
+          <button id="btn-courses-stats" class="icon-btn map-icon" aria-label="Stats and trophies">🏆</button>
+          <button id="btn-courses-settings" class="icon-btn map-icon" aria-label="Settings">⚙</button>
+        </div>
+      </div>
+      <img id="wh-island" class="wh-island hidden" alt="" decoding="async">
+      <div id="courses-card" class="card wide">
+        <h2 id="courses-title">Choose a world</h2>
+        <p id="star-total" class="star-total"></p>
+        <div id="world-head" class="world-head hidden">
+          <div class="wh-text">
+            <p id="wh-kicker" class="wh-kicker"></p>
+            <h2 id="wh-name" class="wh-name"></h2>
+            <p id="wh-blurb" class="wh-blurb"></p>
+          </div>
+          <div class="wh-side">
+            <div class="wh-stars"><span>World stars</span><span id="wh-ring" class="wh-ring"></span></div>
+            <p id="wh-master" class="wh-master"></p>
+          </div>
+        </div>
+        <div id="wh-board" class="wh-board hidden"></div>
+        <p id="mode-line" class="note"></p>
+        <div id="course-list"></div>
+        <p id="world-foot" class="world-foot hidden"></p>
+      </div>
+    </section>
+
+    <section id="screen-code" class="screen hidden">
+      <div class="card wide code-card">
+        <h2>Progress code</h2>
+        <p class="note">Carry your progress to another browser or phone: scan the code with its camera, or copy the link or code and open or paste it there. Codes only ever add progress; nothing is lost.</p>
+        <div class="code-body">
+          <canvas id="code-qr" class="code-qr" width="10" height="10"></canvas>
+          <div class="code-side">
+            <textarea id="code-text" class="code-text" readonly rows="4"></textarea>
+            <div class="row left">
+              <button id="btn-code-link" class="btn small">Copy link</button>
+              <button id="btn-code-copy" class="btn small">Copy code</button>
+            </div>
+            <label class="code-paste">Have a code? Paste it here
+              <input id="code-input" type="text" autocomplete="off" spellcheck="false" placeholder="p1.…" />
+            </label>
+            <div class="row left">
+              <button id="btn-code-import" class="btn small primary">Add this progress</button>
+            </div>
+            <p id="code-status" class="note"></p>
+          </div>
+        </div>
+        <div class="row"><button id="btn-code-back" class="btn small">Back</button></div>
+      </div>
+    </section>
+
+    <section id="screen-sharerun" class="screen hidden">
+      <div class="card center share-card">
+        <h2>Share this run</h2>
+        <p id="share-what" class="clear-course"></p>
+        <canvas id="share-image" class="share-image" width="1200" height="630"></canvas>
+        <label class="code-paste">Your name on the race link
+          <input id="share-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Anna" />
+        </label>
+        <div class="stack">
+          <button id="btn-share-image" class="btn primary">Share the picture</button>
+          <button id="btn-share-race" class="btn">Copy a race link (a friend races your ghost)</button>
+          <button id="btn-share-back" class="btn small">Back</button>
+        </div>
+        <p id="share-status" class="note"></p>
+      </div>
+    </section>
+
+    <section id="screen-stats" class="screen hidden">
+      <div class="card wide stats-card">
+        <h2>Stats &amp; trophies</h2>
+        <div id="stats-journey" class="journey"></div>
+        <div id="stats-totals" class="stats-totals"></div>
+        <table id="stats-worlds" class="stats-worlds"></table>
+        <h3 id="stats-trophy-head" class="stats-sub"></h3>
+        <div id="stats-trophies" class="trophies"></div>
+        <p class="skin-head">Marble <span id="skin-note" class="note"></span></p>
+        <div id="skin-list" class="skins"></div>
+        <p class="skin-head">Trail <span id="trail-note" class="note"></span></p>
+        <div id="trail-list" class="skins"></div>
+        <div class="row"><button id="btn-stats-back" class="btn small">Back</button><button id="btn-stats-code" class="btn small">Share progress</button></div>
+      </div>
+    </section>
+
+    <section id="screen-calibrating" class="screen hidden">
+      <div class="card center">
+        <h2>Calibrating</h2>
+        <p>Hold the phone the way you want to play and keep it still.</p>
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen hidden">
+      <div class="card center">
+        <h2>Paused</h2>
+        <p id="pause-hint" class="note hidden">Changed your grip or rotated the phone? Re-calibrate first.</p>
+        <div class="stack">
+          <button id="btn-resume" class="btn primary">Resume</button>
+          <button id="btn-pause-recal" class="btn hidden">Re-calibrate tilt</button>
+          <button id="btn-restart" class="btn">Restart course</button>
+          <button id="btn-pause-settings" class="btn">Settings</button>
+          <button id="btn-quit" class="btn">Courses</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-clear" class="screen courses hidden">
+      <img id="clear-island" class="wh-island hidden" alt="" decoding="async">
+      <div id="clear-replay" class="replay hidden">
+        <p class="replay-head">REPLAY · course map</p>
+        <div id="clear-replay-map"></div>
+        <p class="replay-key"><i class="k-run"></i> this run <i class="k-ghost"></i> your best before <i class="k-fall"></i> fall</p>
+      </div>
+      <div class="card center clear-card">
+        <div id="clear-trophy" class="trophy-banner hidden"></div>
+        <button id="btn-clear-share" class="btn icon share-btn" title="Share this run" aria-label="Share this run">⇪</button>
+        <div class="clear-left">
+        <h2>Course clear!</h2>
+        <p id="clear-course" class="clear-course"></p>
+        <div class="medallions">
+          <div id="clear-stars" class="stars"></div>
+          <ul id="clear-goals" class="goals"></ul>
+        </div>
+        <div class="clear-time-row"><p id="clear-time" class="big"></p><span id="clear-stamp" class="stamp hidden"></span></div>
+        <p id="clear-best" class="clear-best hidden"></p>
+        </div>
+        <div class="clear-right">
+        <div id="clear-gold" class="goldmark hidden"></div>
+        <div id="clear-next" class="nextup hidden"></div>
+        <p id="clear-note" class="note unlock hidden"></p>
+        <div class="stack">
+          <button id="btn-next" class="btn primary">Next course</button>
+          <div class="pair">
+            <button id="btn-clear-retry" class="btn">Retry</button>
+            <button id="btn-clear-courses" class="btn">Courses</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p class="clear-keys desk-only">Enter: next · R: retry</p>
+    </section>
+
+    <section id="screen-settings" class="screen hidden">
+      <div class="card wide">
+        <h2>Settings</h2>
+        <div class="settings">
+          <label>Tilt sensitivity <output id="out-sens"></output>
+            <input id="set-sens" type="range" min="8" max="40" step="1" />
+          </label>
+          <p class="note">Degrees of tilt for full speed. Lower = more sensitive.</p>
+          <label>Dead zone <output id="out-dead"></output>
+            <input id="set-dead" type="range" min="0" max="0.25" step="0.01" />
+          </label>
+          <label class="check"><input id="set-invx" type="checkbox" /> Invert left / right</label>
+          <label class="check"><input id="set-invy" type="checkbox" /> Invert forward / back</label>
+          <label class="check"><input id="set-autolevel" type="checkbox" /> Re-level tilt at every start and respawn</label>
+          <p class="note">The grip you hold at GO becomes level.</p>
+          <label>Top speed <output id="out-top"></output>
+            <input id="set-top" type="range" min="7" max="13" step="0.5" />
+          </label>
+          <p class="note">How fast leaning alone can roll the marble. Speeding up from a stop feels the same; slopes still roll faster. Every course can be passed at any setting.</p>
+          <label>Graphics
+            <select id="set-quality">
+              <option value="auto">Auto</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low (fastest)</option>
+            </select>
+          </label>
+          <label class="check"><input id="set-mute" type="checkbox" /> Mute sound (M)</label>
+          <label>Music volume <output id="out-music"></output><input id="set-music" type="range" min="0" max="100" step="5" /></label>
+          <label class="row">Controls <output id="out-controls"></output><button id="btn-set-controls" class="btn small">Change…</button></label>
+          <label class="check touch-only"><input id="set-haptics" type="checkbox" /> Vibrate on landings, bumpers and the goal (Android)</label>
+          <button id="btn-set-recal" class="btn small hidden">Re-calibrate tilt now</button>
+        </div>
+        <div class="row"><button id="btn-settings-back" class="btn primary">Done</button></div>
+      </div>
+    </section>
+
+    <section id="screen-help" class="screen hidden">
+      <div class="card wide">
+        <h2>How to play</h2>
+        <ul class="help">
+          <li>Roll the marble from the start pad to the <b>checkered goal</b>.</li>
+          <li><b>Phone:</b> tap <i>Enable Tilt &amp; Play</i>, allow motion access, hold still while it calibrates, then lean the phone. Lean right to roll right on screen, tip the top edge away to roll up the screen. The grip you hold at GO is level, so you can settle your grip during every countdown (after a fall or a pause only a small settle counts, so a lean held while waiting for GO stays steering). Tap ⟲ any time to re-level by hand.</li>
+          <li><b>Touch:</b> put a finger anywhere on the course and drag. Lift to let go.</li>
+          <li><b>Keyboard:</b> arrow keys or WASD. P / Esc pauses, R restarts, C re-calibrates, M mutes.</li>
+          <li>Three stars per course: <b>reach the goal</b>, <b>beat the par time</b>, and <b>pick up every blue gem</b>. Gems often sit near the edge.</li>
+          <li>Falling off puts you back at the last <b>flag</b>. There are no lives, but every fall costs time.</li>
+          <li>Eight worlds, each with its own idea. Every course of a world is open from the start, in any order. Clear them all to open the next world and the world's <b>Master</b> course, an optional bonus.</li>
+          <li>Orange blocks slide, yellow gates rise from the striped floor (they flash first), red arms sweep. Pink bumpers kick. Dark marbles with eyes are rivals: they roll straight at you.</li>
+          <li>Shiny pale-blue tiles are <b>ice</b>: your lean barely grips and the marble keeps sliding. Brake on dry ground.</li>
+          <li>On the steep downhill courses a drop of more than about 4 marble-heights shatters the marble.</li>
+        </ul>
+        <div class="row"><button id="btn-help-back" class="btn primary">Got it</button></div>
+      </div>
+    </section>
+
+    <section id="screen-error" class="screen hidden">
+      <div class="card center">
+        <h2>Something went wrong</h2>
+        <p id="error-text"></p>
+        <button id="btn-reload" class="btn primary">Reload</button>
+      </div>
+    </section>
+
+    <div id="debug" class="hidden"></div>
+  </body>
+</html>
