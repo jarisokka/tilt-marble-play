@@ -11,19 +11,37 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <script type="module" crossorigin src="/tilt-marble-play/assets/main-BGPUP14p.js"></script>
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-DEa6WvzS.js">
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/chain-BFVQ0i4C.js">
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-DbSq-qi_.js">
-    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-DqW_EnMV.css">
+    <script type="module" crossorigin src="/tilt-marble-play/assets/main-DnNYb3TJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-wuvnJ0Dn.js">
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/propfiles-z7fYG3rh.js">
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-CWX1hg6i.js">
+    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-B0OypEkg.css">
   </head>
   <body>
+    <dialog id="meadow-board" aria-labelledby="meadow-title">
+      <form method="dialog">
+        <button id="meadow-close" aria-label="Close Wildflower Run">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M11 11l10 10M21 11L11 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+      <h2 id="meadow-title">Wildflower Run</h2>
+      <div id="meadow-preview"><div id="wild-track"></div><img id="wild-icon" alt="Sunpetal"></div>
+      <p id="meadow-target"></p>
+      <div id="meadow-list"></div>
+      <button id="wild-play" class="btn primary">Play Wildflower Run</button>
+      <button id="meadow-look" class="btn"><img alt=""><span></span></button>
+    </dialog>
     <dialog id="collection" aria-labelledby="collection-title">
       <button id="back" aria-label="Back" autofocus>‹</button>
       <h1 id="collection-title">Marble collection</h1>
       <div id="halo"></div><div id="shadow"></div>
       <canvas id="ribbon" aria-hidden="true"></canvas>
       <div id="hero"></div>
+      <div id="keepsakes"></div>
+      <button id="shelf-toggle" type="button" aria-expanded="false" hidden>🏆</button>
+      <section id="shelf" hidden><h2>Trophy room</h2><p>Display up to three</p><div></div></section>
       <footer>
         <div aria-live="polite"><h2 id="name"></h2><div id="cost"></div></div>
         <nav aria-label="Marbles"></nav>
@@ -284,6 +302,17 @@
       </div>
     </section>
 
+    <section id="screen-wild" class="screen hidden">
+      <div class="card center">
+        <img id="wild-prize" alt="">
+        <h2 id="wild-heading"></h2>
+        <p id="wild-summary"></p>
+        <div class="stack">
+          <button id="wild-room" class="btn primary">Marble room</button>
+          <div class="pair"><button id="wild-retry" class="btn">Retry</button><button id="wild-exit" class="btn">Courses</button></div>
+        </div>
+      </div>
+    </section>
     <section id="screen-clear" class="screen courses hidden">
       <img id="clear-island" class="wh-island hidden" alt="" decoding="async">
       <div id="clear-replay" class="replay hidden">
