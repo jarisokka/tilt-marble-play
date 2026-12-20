@@ -11,11 +11,11 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <script type="module" crossorigin src="/tilt-marble-play/assets/main-CeSwDzgl.js"></script>
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-CIIKmtOs.js">
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/chain-DrdZFglD.js">
-    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-Dfa48FTd.js">
-    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-Cw2IlDD_.css">
+    <script type="module" crossorigin src="/tilt-marble-play/assets/main-BGPUP14p.js"></script>
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-DEa6WvzS.js">
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/chain-BFVQ0i4C.js">
+    <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-DbSq-qi_.js">
+    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-DqW_EnMV.css">
   </head>
   <body>
     <dialog id="collection" aria-labelledby="collection-title">
@@ -198,24 +198,26 @@
     </section>
 
     <section id="screen-code" class="screen hidden">
-      <div class="card wide code-card">
-        <h2>Progress code</h2>
-        <p class="note">Carry your progress to another browser or phone: scan the code with its camera, or copy the link or code and open or paste it there. Codes only ever add progress; nothing is lost.</p>
-        <div class="code-body">
-          <canvas id="code-qr" class="code-qr" width="10" height="10"></canvas>
-          <div class="code-side">
-            <textarea id="code-text" class="code-text" readonly rows="4"></textarea>
-            <div class="row left">
-              <button id="btn-code-link" class="btn small">Copy link</button>
-              <button id="btn-code-copy" class="btn small">Copy code</button>
+      <div class="card menu-panel wide code-card">
+        <div class="menu-scroll">
+          <h2>Progress code</h2>
+          <p class="note">Carry your progress to another browser or phone: scan the code with its camera, or copy the link or code and open or paste it there. Codes only ever add progress; nothing is lost.</p>
+          <div class="code-body">
+            <canvas id="code-qr" class="code-qr" width="10" height="10"></canvas>
+            <div class="code-side">
+              <textarea id="code-text" class="code-text" readonly rows="4"></textarea>
+              <div class="row left">
+                <button id="btn-code-link" class="btn small">Copy link</button>
+                <button id="btn-code-copy" class="btn small">Copy code</button>
+              </div>
+              <label class="code-paste">Have a code? Paste it here
+                <input id="code-input" type="text" autocomplete="off" spellcheck="false" placeholder="p1.…" />
+              </label>
+              <div class="row left">
+                <button id="btn-code-import" class="btn small primary">Add this progress</button>
+              </div>
+              <p id="code-status" class="note"></p>
             </div>
-            <label class="code-paste">Have a code? Paste it here
-              <input id="code-input" type="text" autocomplete="off" spellcheck="false" placeholder="p1.…" />
-            </label>
-            <div class="row left">
-              <button id="btn-code-import" class="btn small primary">Add this progress</button>
-            </div>
-            <p id="code-status" class="note"></p>
           </div>
         </div>
         <div class="row"><button id="btn-code-back" class="btn small">Back</button></div>
@@ -223,30 +225,39 @@
     </section>
 
     <section id="screen-sharerun" class="screen hidden">
-      <div class="card center share-card">
-        <h2>Share this run</h2>
-        <p id="share-what" class="clear-course"></p>
-        <canvas id="share-image" class="share-image" width="1200" height="630"></canvas>
-        <label class="code-paste">Your name on the race link
-          <input id="share-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Anna" />
-        </label>
-        <div class="stack">
-          <button id="btn-share-image" class="btn primary">Share the picture</button>
-          <button id="btn-share-race" class="btn">Copy a race link (a friend races your ghost)</button>
-          <button id="btn-share-back" class="btn small">Back</button>
+      <div class="card menu-panel center share-card">
+        <div class="menu-scroll">
+          <h2>Share this run</h2>
+          <p id="share-what" class="clear-course"></p>
+          <canvas id="share-image" class="share-image" width="1200" height="630"></canvas>
+          <label class="code-paste">Your name on the race link
+            <input id="share-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Anna" />
+          </label>
+          <div class="stack">
+            <button id="btn-share-image" class="btn primary">Share the picture</button>
+            <button id="btn-share-race" class="btn">Copy a race link (a friend races your ghost)</button>
+          </div>
+          <p id="share-status" class="note"></p>
         </div>
-        <p id="share-status" class="note"></p>
+        <div class="row"><button id="btn-share-back" class="btn small">Back</button></div>
       </div>
     </section>
 
     <section id="screen-stats" class="screen hidden">
-      <div class="card wide stats-card">
-        <h2>Stats &amp; trophies</h2>
-        <div id="stats-journey" class="journey"></div>
-        <div id="stats-totals" class="stats-totals"></div>
-        <table id="stats-worlds" class="stats-worlds"></table>
-        <h3 id="stats-trophy-head" class="stats-sub"></h3>
-        <div id="stats-trophies" class="trophies"></div>
+      <div class="card menu-panel wide stats-card">
+        <div class="menu-scroll">
+          <h2>Stats &amp; trophies</h2>
+          <div id="stats-journey" class="journey"></div>
+          <div id="stats-totals" class="stats-totals"></div>
+          <details>
+            <summary>World results</summary>
+            <table id="stats-worlds" class="stats-worlds"></table>
+          </details>
+          <details>
+            <summary id="stats-trophy-head"></summary>
+            <div id="stats-trophies"></div>
+          </details>
+        </div>
         <div class="row"><button id="btn-stats-back" class="btn small">Back</button><button id="btn-stats-code" class="btn small">Share progress</button></div>
       </div>
     </section>
@@ -310,58 +321,67 @@
     </section>
 
     <section id="screen-settings" class="screen hidden">
-      <div class="card wide">
-        <h2>Settings</h2>
-        <button id="btn-world-film" class="btn small hidden"></button>
-        <div class="settings">
-          <label>Tilt sensitivity <output id="out-sens"></output>
-            <input id="set-sens" type="range" min="8" max="40" step="1" />
-          </label>
-          <p class="note">Degrees of tilt for full speed. Lower = more sensitive.</p>
-          <label>Dead zone <output id="out-dead"></output>
-            <input id="set-dead" type="range" min="0" max="0.25" step="0.01" />
-          </label>
-          <label class="check"><input id="set-invx" type="checkbox" /> Invert left / right</label>
-          <label class="check"><input id="set-invy" type="checkbox" /> Invert forward / back</label>
-          <label class="check"><input id="set-autolevel" type="checkbox" /> Re-level tilt at every start and respawn</label>
-          <p class="note">The grip you hold at GO becomes level.</p>
-          <label>Top speed <output id="out-top"></output>
-            <input id="set-top" type="range" min="7" max="13" step="0.5" />
-          </label>
-          <p class="note">How fast leaning alone can roll the marble. Speeding up from a stop feels the same; slopes still roll faster. Every course can be passed at any setting.</p>
-          <label>Graphics
-            <select id="set-quality">
-              <option value="auto">Auto</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low (fastest)</option>
-            </select>
-          </label>
-          <label class="check"><input id="set-mute" type="checkbox" /> Mute sound (M)</label>
-          <label>Music volume <output id="out-music"></output><input id="set-music" type="range" min="0" max="100" step="5" /></label>
-          <label class="row">Controls <output id="out-controls"></output><button id="btn-set-controls" class="btn small">Change…</button></label>
-          <label class="check touch-only"><input id="set-haptics" type="checkbox" /> Vibrate on landings, bumpers and the goal (Android)</label>
-          <button id="btn-set-recal" class="btn small hidden">Re-calibrate tilt now</button>
+      <div class="card menu-panel wide">
+        <div class="menu-scroll">
+          <h2>Settings</h2>
+          <button id="btn-world-film" class="btn small hidden"></button>
+          <div class="settings">
+            <div class="setting-group">
+              <label>Tilt sensitivity <output id="out-sens"></output>
+                <input id="set-sens" type="range" min="8" max="40" step="1" />
+              </label>
+              <p class="note">Tilt for full input. Lower values respond faster.</p>
+              <label>Dead zone <output id="out-dead"></output>
+                <input id="set-dead" type="range" min="0" max="0.25" step="0.01" />
+              </label>
+              <label class="check"><input id="set-autolevel" type="checkbox" /> Re-level tilt at every start and respawn</label>
+              <p class="note">The grip you hold at GO becomes level.</p>
+              <label>Top speed <output id="out-top"></output>
+                <input id="set-top" type="range" min="7" max="13" step="0.5" />
+              </label>
+              <p class="note">Limits speed on flat ground. Slopes can carry you faster.</p>
+              <button id="btn-set-recal" class="btn small hidden">Re-calibrate tilt now</button>
+            </div>
+            <div class="setting-group">
+              <label>Graphics
+                <select id="set-quality">
+                  <option value="auto">Auto</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low (fastest)</option>
+                </select>
+              </label>
+              <label class="check"><input id="set-mute" type="checkbox" /> Mute sound (M)</label>
+              <label>Music volume <output id="out-music"></output><input id="set-music" type="range" min="0" max="100" step="5" /></label>
+              <label class="row">Controls <output id="out-controls"></output><button id="btn-set-controls" class="btn small">Change…</button></label>
+              <label class="check touch-only"><input id="set-haptics" type="checkbox" /> Vibrate on landings, bumpers and the goal (Android)</label>
+            </div>
+          </div>
         </div>
         <div class="row"><button id="btn-settings-back" class="btn primary">Done</button></div>
       </div>
     </section>
 
     <section id="screen-help" class="screen hidden">
-      <div class="card wide">
-        <h2>How to play</h2>
-        <ul class="help">
-          <li>Roll the marble from the start pad to the <b>checkered goal</b>.</li>
-          <li><b>Phone:</b> tap <i>Enable Tilt &amp; Play</i>, allow motion access, hold still while it calibrates, then lean the phone. Lean right to roll right on screen, tip the top edge away to roll up the screen. The grip you hold at GO is level, so you can settle your grip during every countdown (after a fall or a pause only a small settle counts, so a lean held while waiting for GO stays steering). Tap ⟲ any time to re-level by hand.</li>
-          <li><b>Touch:</b> put a finger anywhere on the course and drag. Lift to let go.</li>
-          <li><b>Keyboard:</b> arrow keys or WASD. P / Esc pauses, R restarts, C re-calibrates, M mutes.</li>
-          <li>Three stars per course: <b>reach the goal</b>, <b>beat the par time</b>, and <b>pick up every blue gem</b>. Gems often sit near the edge.</li>
-          <li>Falling off puts you back at the last <b>flag</b>. There are no lives, but every fall costs time.</li>
-          <li>Ten worlds, each with its own idea. Every course of a world is open from the start, in any order. Clear them all to open the next world and the world's <b>Master</b> course, an optional bonus.</li>
-          <li>Orange blocks slide, yellow gates rise from the striped floor (they flash first), red arms sweep. Pink bumpers kick. Dark marbles with eyes are rivals: they roll straight at you.</li>
-          <li>Shiny pale-blue tiles are <b>ice</b>: your lean barely grips and the marble keeps sliding. Brake on dry ground.</li>
-          <li>On the steep downhill courses a drop of more than about 4 marble-heights shatters the marble.</li>
-        </ul>
+      <div class="card menu-panel wide">
+        <div class="menu-scroll">
+          <h2>How to play</h2>
+          <ul class="help">
+            <li>Roll to the <b>checkered goal</b>. Beat par and collect every blue gem for three stars.</li>
+            <li><b>Tilt</b> — Choose Enable Tilt &amp; Play and allow motion. Hold the phone low and steady until GO. Tilt gently right to roll right, or tip the top edge away to roll forward. Tap ⟲ to reset level.</li>
+            <li><b>Touch or mouse</b> — Drag anywhere on the track. Release to stop steering.</li>
+            <li><b>Keyboard</b> — Steer with arrows or WASD. P or Esc pauses, R restarts, C recalibrates and M mutes.</li>
+            <li>Falls cost time. Restart at the last <b>flag</b> with unlimited tries.</li>
+          </ul>
+          <details>
+            <summary>Worlds and obstacles</summary>
+            <ul class="help">
+              <li>Finish First Light, then clear each world’s courses in any order to unlock the next world and an optional Master course.</li>
+              <li>Orange blocks slide, yellow gates flash before rising and red arms sweep. Pink bumpers kick you away. Dark rivals chase you.</li>
+              <li>Brake before pale-blue ice. On steep descents, drops over about four marble heights can shatter the marble.</li>
+            </ul>
+          </details>
+        </div>
         <div class="row"><button id="btn-help-back" class="btn primary">Got it</button></div>
       </div>
     </section>
