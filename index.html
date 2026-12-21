@@ -10,12 +10,12 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <script type="module" crossorigin src="/tilt-marble-play/assets/main-NYKLr_HI.js"></script>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script type="module" crossorigin src="/tilt-marble-play/assets/main-CRmh38eD.js"></script>
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-CHIxo3uf.js">
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/propfiles-CIdomq8Y.js">
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-ibmNoBYW.js">
-    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-DeSN_1uv.css">
+    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-DcuQ-w6z.css">
   </head>
   <body>
     <dialog id="meadow-board" aria-labelledby="meadow-title">
@@ -31,22 +31,27 @@
       <p id="meadow-target"></p>
       <div id="meadow-list"></div>
       <button id="wild-play" class="btn primary">Play Wildflower Run</button>
-      <button id="meadow-look" class="btn"><img alt=""><span></span></button>
     </dialog>
     <dialog id="collection" aria-labelledby="collection-title">
       <button id="back" aria-label="Back" autofocus>‹</button>
-      <h1 id="collection-title">Marble collection</h1>
+      <div id="room-sky" hidden></div>
+      <div id="collection-title" role="group" aria-label="Collection">
+        <button id="room-marbles">Marbles</button>
+        <button id="room-trophies" hidden>Trophies</button>
+        <button id="room-worlds" hidden>Worlds</button>
+      </div>
       <div id="halo"></div><div id="shadow"></div>
       <canvas id="ribbon" aria-hidden="true"></canvas>
       <div id="hero"></div>
       <div id="keepsakes"></div>
-      <button id="shelf-toggle" type="button" aria-expanded="false" hidden>🏆</button>
-      <section id="shelf" hidden><h2>Trophy room</h2><p>Display up to three</p><div></div></section>
+      <img id="room-item" alt="" hidden>
       <footer>
         <div aria-live="polite"><h2 id="name"></h2><div id="cost"></div></div>
         <nav aria-label="Marbles"></nav>
         <div id="colors" role="group" aria-label="Trails" hidden></div>
-        <div id="tabs"><button id="marbles">Marbles</button><button id="trails">Trails</button></div>
+        <div id="room-items" role="group" hidden></div>
+        <div id="room-actions" hidden></div>
+        <div id="tabs"><button id="marbles">Marble</button><button id="trails">Trails</button></div>
       </footer>
     </dialog>
 
@@ -433,6 +438,6 @@
       </div>
     </section>
 
-    <div id="debug" class="hidden"></div>
+    <div id="debug" class="hidden"></div>
   </body>
 </html>
