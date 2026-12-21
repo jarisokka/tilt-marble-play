@@ -11,11 +11,11 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <script type="module" crossorigin src="/tilt-marble-play/assets/main-Dyl3vBNA.js"></script>
+    <script type="module" crossorigin src="/tilt-marble-play/assets/main-BAjJx3KI.js"></script>
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/controls-DFUpWPP8.js">
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/propfiles-CVnJYluJ.js">
     <link rel="modulepreload" crossorigin href="/tilt-marble-play/assets/progress-CLNKwDrg.js">
-    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-6yrGZ89s.css">
+    <link rel="stylesheet" crossorigin href="/tilt-marble-play/assets/main-JX_RxLgO.css">
   </head>
   <body>
     <dialog id="meadow-board" aria-labelledby="meadow-title">
@@ -48,6 +48,19 @@
         <div id="colors" role="group" aria-label="Trails" hidden></div>
         <div id="tabs"><button id="marbles">Marbles</button><button id="trails">Trails</button></div>
       </footer>
+    </dialog>
+
+    <dialog id="reward-reveal" aria-labelledby="reward-name" aria-describedby="reward-detail">
+      <div id="reward-sky"></div><div id="reward-veil"></div><div id="reward-light"></div><div id="reward-ring"></div>
+      <article id="reward-run"><img id="reward-track" alt="Wildflower Run"><svg viewBox="0 0 720 449" aria-hidden="true">
+      <path id="reward-route" pathLength="1" stroke-dasharray="1" d="M110 8L201 62Q211 71 176 78L115 98L179 143Q222 168 270 152L303 139L361 188L415 204L452 225L398 260L382 299L355 298L298 328Q286 347 402 412L444 391L471 393Q509 355 531 380L591 414" fill="none" stroke="#fff4af" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></article>
+      <article id="reward-ball" hidden></article>
+      <article id="reward-island" hidden><img id="reward-spring" alt="Cherry Blossom"><img id="reward-normal" alt=""></article>
+      <canvas id="reward-particles"></canvas>
+      <header>MEADOW<div id="reward-seals"></div></header>
+      <div id="reward-copy" aria-live="polite"><div id="reward-tag"></div><h1 id="reward-name"></h1><div id="reward-detail"></div></div>
+      <button type="button" class="btn small" autofocus>Skip</button>
     </dialog>
 
     <dialog id="world-film" aria-labelledby="film-name">
